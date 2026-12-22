@@ -1,6 +1,6 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; Bộ cài HOLO Parking - cài theo người dùng (không cần quyền Administrator)
-; Build: makensis /DVERSION=0.1.0 /DSRCDIR=..\release\ParkingHoloAI /DOUTFILE=..\release\ParkingHoloAI-0.1.0-Setup.exe ParkingHoloAI.nsi
+; Build: makensis /DVERSION=0.1.1 /DSRCDIR=..\release\ParkingHoloAI /DOUTFILE=..\release\ParkingHoloAI-0.1.1-Setup.exe ParkingHoloAI.nsi
 Unicode true
 ManifestDPIAware true
 RequestExecutionLevel user

@@ -29,6 +29,6 @@ Không thu phí tháng, không giới hạn số xe. Tải về là dùng.
 🌏 Tiếng Việt / English, chế độ sáng / tối, đổi màu chủ đạo, menu ngang hoặc dọc.
 ━━━━━━━━━━━━━━
 🛠️ Muốn thêm tính năng? Tải mã nguồn về, mở bằng công cụ lập trình AI bạn thích, mô tả bằng tiếng Việt điều bạn cần, ví dụ: gửi tin nhắn nhắc khách 3 ngày trước khi vé tháng hết hạn, hay nối camera đọc biển số ở cổng. Mã nguồn mở theo giấy phép GPL-3.0.
-👉 Tải về (bản Windows ParkingHoloAI-0.1.0-Setup.exe) và xem hướng dẫn: https://github.com/sondv18/holo_parking/releases
+👉 Tải về (bản Windows ParkingHoloAI-0.1.1-Setup.exe) và xem hướng dẫn: https://github.com/sondv18/holo_parking/releases
 Bãi xe của bạn đang ghi vé, tính tiền bằng gì, thấy cần thêm tính năng gì? Bình luận bên dưới nhé 👇
 #PhanMemBaiXe #BaiGiuXe #VeThang #MienPhi #MaNguonMo #VibeCode #HOLOParking

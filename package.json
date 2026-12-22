@@ -1,6 +1,6 @@
 {
   "name": "holo-parking",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "HOLO Parking - quản lý bãi gửi xe: vé lượt, vé tháng, xe vào / ra, tính phí theo thời gian, mất vé, qua đêm, ca thu ngân; chạy trên máy hoặc trên VPS",

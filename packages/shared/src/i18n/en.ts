@@ -106,6 +106,8 @@ export const EN: Record<string, string> = {
   'Số điện thoại': 'Phone',
   'Quản lý': 'Manager',
   'Thu ngân': 'Cashier',
+  'Xe & vé tháng': 'Vehicles & passes',
+  'Quản trị': 'Administration',
 
   // Nhãn chung, tiền, tài khoản ngân hàng
   'Đang dùng': 'Active',

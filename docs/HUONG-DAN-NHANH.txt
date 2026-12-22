@@ -1,0 +1,39 @@
+HOLO Parking - HƯỚNG DẪN NHANH (bản chạy trên máy Windows)
+==========================================================
+
+1. KHỞI ĐỘNG
+   - Bấm biểu tượng "HOLO Parking" trên màn hình. Cửa sổ ứng dụng tự mở.
+   - Biểu tượng nhỏ ở khay hệ thống (góc phải thanh tác vụ): bấm đúp để mở lại
+     cửa sổ; chuột phải để Sao lưu ngay / Mở thư mục dữ liệu / Thoát.
+   - Muốn dùng Chrome: chuột phải biểu tượng khay > Mở bằng trình duyệt (hoặc
+     Sao chép địa chỉ rồi dán vào trình duyệt). Chỉ mở được trên chính máy này;
+     máy ở cổng khác, điện thoại trong bãi cùng dùng thì bật truy cập qua Wi-Fi
+     (mạng LAN), hoặc cài bản máy chủ (VPS), xem docs/04-cai-dat-vps.md.
+   - Lần đầu: tạo tài khoản chủ bãi.
+
+2. BẮT ĐẦU
+   - Cài đặt > Bãi xe: tên bãi, địa chỉ, số điện thoại, múi giờ, khổ giấy in.
+   - Nhân viên: tạo tài khoản cho quản lý, thu ngân cổng, bảo vệ.
+   - Dùng thử nhanh: Cài đặt > Dữ liệu & sao lưu > Tạo dữ liệu mẫu.
+   - Bãi & biểu giá: khai báo loại xe (vé lượt giá ngày / giá đêm hoặc tính
+     theo thời gian, phí qua đêm, phí mất vé, giá vé tháng) và các khu với
+     số chỗ cho từng loại xe.
+   - Vé tháng: bán vé theo biển số, gia hạn, hủy.
+   - Ca thu ngân: mở ca trước khi thu tiền; cuối ca đếm tiền mặt và đóng ca
+     để đối soát.
+   - Vận hành: màn Cổng vào / ra. Xe vào: chọn loại xe, gõ biển số, Enter,
+     đưa vé cho khách. Xe ra: gõ mã vé (hoặc biển số), xem phí, thu tiền.
+     Khách mất vé: tìm theo biển số, tích Mất vé, ghi giấy tờ đã kiểm tra.
+
+3. DỮ LIỆU & SAO LƯU
+   - Dữ liệu nằm ở %LOCALAPPDATA%\ParkingHoloAI\data (bản portable: thư mục
+     data cạnh ParkingHoloAI.exe).
+   - Tự sao lưu mỗi ngày và mỗi lần thoát, vào thư mục data\backups.
+   - Ảnh xe lúc vào nằm ở data\photos (bản sao lưu chỉ gồm cơ sở dữ liệu).
+   - Khi chuyển sang máy khác: chép nguyên thư mục data (gồm cả file secret.key
+     và thư mục photos).
+
+4. GỠ CÀI ĐẶT
+   - Bộ cài hỏi có xóa dữ liệu không. Chọn Không nếu sẽ cài lại.
+
+Mã nguồn và giấy phép: GPL-3.0-or-later, xem LICENSE.txt và README.

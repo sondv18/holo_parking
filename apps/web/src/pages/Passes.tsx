@@ -67,7 +67,7 @@ export default function Passes() {
           <Empty title={t('Chưa có vé tháng nào')} />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="w-full whitespace-nowrap text-sm [&_td:not(:last-child)]:pr-4 [&_th:not(:last-child)]:pr-4">
               <thead className="text-left text-slate-500">
                 <tr>
                   <th className="py-2">{t('Mã')}</th>

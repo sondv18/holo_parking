@@ -18,7 +18,7 @@ export default function Gate() {
   const can = useApp((s) => s.can);
   return (
     <div>
-      <PageHeader title={t('Cổng vào / ra')} subtitle={t('Ghi xe vào bên trái, cho xe ra bên phải. Phím Enter để xác nhận nhanh.')} />
+      <PageHeader title={t('Cổng vào / ra')} subtitle={t('Ghi xe vào ở khung Xe vào, cho xe ra ở khung Xe ra. Phím Enter để xác nhận nhanh.')} />
       <div className="grid items-start gap-4 xl:grid-cols-2">
         {can('gate.entry') && <EntryPanel />}
         {can('gate.exit') && <ExitPanel />}

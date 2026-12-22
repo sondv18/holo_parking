@@ -42,7 +42,7 @@ export default function Shifts() {
       <Card tour="shifts-history" title={t('Lịch sử ca')} actions={<><Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className="w-40" /><Input type="date" value={to} onChange={(e) => setTo(e.target.value)} className="w-40" /></>}>
         {!list.data ? <Loading /> : list.data.length === 0 ? <Empty title={t('Không có ca')} /> : (
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="w-full whitespace-nowrap text-sm [&_td:not(:last-child)]:pr-4 [&_th:not(:last-child)]:pr-4">
               <thead className="text-left text-slate-500"><tr><th className="py-2">{t('Thu ngân')}</th><th>{t('Mở ca')}</th><th>{t('Đóng ca')}</th>{PAY_METHODS.map((m) => <th key={m} className="text-right">{t(PAY_METHOD_LABELS[m])}</th>)}<th className="text-right">{t('Tiền mặt phải có')}</th><th className="text-right">{t('Đếm được')}</th><th className="text-right">{t('Chênh lệch')}</th><th /></tr></thead>
               <tbody>
                 {list.data.map((s) => (

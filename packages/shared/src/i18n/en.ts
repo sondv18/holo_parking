@@ -297,7 +297,7 @@ export const EN: Record<string, string> = {
   'Dùng tính ngày, khung giá đêm, mốc qua đêm và hạn vé tháng. Để trống: theo giờ của máy chạy phần mềm.': 'Used for the business day, night-rate window, overnight check time and monthly pass expiry. Leave empty to use the clock of the machine running the software.',
   'Ghi ra hai lần': 'Double exit',
   'Ghi xe vào': 'Record entry',
-  'Ghi xe vào bên trái, cho xe ra bên phải. Phím Enter để xác nhận nhanh.': 'Record entries on the left, check vehicles out on the right. Press Enter to confirm quickly.',
+  'Ghi xe vào ở khung Xe vào, cho xe ra ở khung Xe ra. Phím Enter để xác nhận nhanh.': 'Record entries in the Entry panel, check vehicles out in the Exit panel. Press Enter to confirm quickly.',
   'Gia hạn': 'Renew',
   'Giá block đầu': 'First block price',
   'Giá lượt ban ngày': 'Day visit price',

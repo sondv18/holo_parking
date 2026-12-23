@@ -276,7 +276,7 @@ function UpdateCard() {
   );
 }
 
-/** Excel đơn hàng hằng ngày: tùy chọn sao lưu (mặc định bật), danh sách 5 file gần nhất và nút tải về. */
+/** Excel phiếu thu hằng ngày: tùy chọn sao lưu (mặc định bật), danh sách 5 file gần nhất và nút tải về. */
 function OrdersExcelCard() {
   const qc = useQueryClient();
   const can = useApp((s) => s.can);
@@ -287,7 +287,7 @@ function OrdersExcelCard() {
   const save = async (on: boolean) => {
     try {
       await api.put('/backups/orders-excel', { enabled: on });
-      toast(on ? t('Đã bật xuất Excel đơn hàng hằng ngày') : t('Đã tắt xuất Excel đơn hàng hằng ngày'));
+      toast(on ? t('Đã bật xuất Excel phiếu thu hằng ngày') : t('Đã tắt xuất Excel phiếu thu hằng ngày'));
       await qc.invalidateQueries({ queryKey: ['orders-excel'] });
     } catch (e) {
       toast(errMsg(e), 'error');
@@ -295,22 +295,22 @@ function OrdersExcelCard() {
   };
   const keep = xl.data?.keep ?? 5;
   return (
-    <Card title={t('Excel đơn hàng hằng ngày')}>
+    <Card title={t('Excel phiếu thu hằng ngày')}>
       <div className="space-y-3 text-sm" data-tour="orders-excel">
         {!xl.data ? (
           <Loading />
         ) : can('settings.manage') ? (
           <div className="flex items-start gap-3">
-            <Switch checked={xl.data.enabled} onChange={(v) => void save(v)} label={t('Xuất Excel danh sách đơn hàng mỗi ngày')} />
+            <Switch checked={xl.data.enabled} onChange={(v) => void save(v)} label={t('Xuất Excel danh sách phiếu thu mỗi ngày')} />
             <div>
-              <div className="font-medium">{t('Xuất Excel danh sách đơn hàng mỗi ngày')}</div>
+              <div className="font-medium">{t('Xuất Excel danh sách phiếu thu mỗi ngày')}</div>
               <p className="text-slate-500">
                 {t('Sau mỗi ngày bán, tự lưu file Excel các đơn của ngày đó cạnh bản sao lưu. Giữ {n} bản gần nhất. Mở được bằng Excel hoặc Google Sheets mà không cần phần mềm.', { n: keep })}
               </p>
             </div>
           </div>
         ) : (
-          <div>{xl.data.enabled ? t('Đang bật: tự lưu Excel đơn hàng mỗi ngày, giữ {n} bản gần nhất.', { n: keep }) : t('Đang tắt')}</div>
+          <div>{xl.data.enabled ? t('Đang bật: tự lưu Excel phiếu thu mỗi ngày, giữ {n} bản gần nhất.', { n: keep }) : t('Đang tắt')}</div>
         )}
         {xl.data && xl.data.items.length > 0 ? (
           <ul className="divide-y divide-slate-100 rounded-lg border border-slate-200">

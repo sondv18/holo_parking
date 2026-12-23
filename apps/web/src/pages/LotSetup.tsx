@@ -186,8 +186,8 @@ function TypeModal({ type, onClose }: { type: VehicleTypeDto | null; onClose: ()
               <MoneyInput value={f.monthlyPrice} onChange={(v) => setF({ ...f, monthlyPrice: v })} />
             </Field>
             <div className="flex flex-col justify-end gap-2 pb-1">
-              <Switch checked={f.requirePlate} onChange={(v) => setF({ ...f, requirePlate: v })} label={t('Bắt buộc biển số')} />
-              <Switch checked={f.active} onChange={(v) => setF({ ...f, active: v })} label={t('Đang dùng')} />
+              <label className="flex items-center gap-2 text-sm"><Switch checked={f.requirePlate} onChange={(v) => setF({ ...f, requirePlate: v })} label={t('Bắt buộc biển số')} /> {t('Bắt buộc biển số')}</label>
+              <label className="flex items-center gap-2 text-sm"><Switch checked={f.active} onChange={(v) => setF({ ...f, active: v })} label={t('Đang dùng')} /> {t('Đang dùng')}</label>
             </div>
           </div>
           <div className="rounded-lg border border-slate-200 p-3">
@@ -320,7 +320,7 @@ function ZoneModal({ zone, types, onClose }: { zone: ZoneDto | null; types: Vehi
             <NumInput value={caps[x.id] ?? 0} onChange={(v) => setCaps({ ...caps, [x.id]: v })} max={100_000} />
           </div>
         ))}
-        <Switch checked={active} onChange={setActive} label={t('Đang dùng')} />
+        <label className="flex items-center gap-2 text-sm"><Switch checked={active} onChange={setActive} label={t('Đang dùng')} /> {t('Đang dùng')}</label>
       </div>
     </Modal>
   );

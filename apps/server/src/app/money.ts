@@ -120,7 +120,7 @@ export function insertInvoice(ctx: AppContext, actor: Actor, i: NewInvoice): str
   const pays = i.payments.filter((p) => p.amount > 0);
   if (i.total > 0 && pays.length === 0) pays.push({ method: 'cash', amount: i.total });
   const paid = pays.reduce((n, p) => n + p.amount, 0);
-  if (paid < i.total) throw badRequest(`Khách trả thiếu ${i.total - paid}đ`);
+  if (paid < i.total) throw badRequest(`Khách trả thiếu ${(i.total - paid).toLocaleString('vi-VN')}đ`);
   const shiftId = shiftFor(ctx, actor, i.total);
   const now = ctx.now();
   const day = shopDay(ctx, now);

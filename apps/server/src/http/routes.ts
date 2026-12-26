@@ -45,6 +45,7 @@ import * as parking from '../app/parking.ts';
 import * as passes from '../app/passes.ts';
 import * as money from '../app/money.ts';
 import * as system from '../app/system.ts';
+import { EXIT_INSTALL_UPDATE, prepareInstall, startUpdate, updateState } from '../app/selfUpdate.ts';
 import * as audit from '../app/audit.ts';
 import * as demo from '../app/demo.ts';
 import * as reports from '../app/reports.ts';
@@ -60,6 +61,22 @@ const actorOf = (req: FastifyRequest): Actor => {
 const Id = z.object({ id: z.string().min(1).max(64) });
 
 export async function registerRoutes(app: FastifyInstance, ctx: AppContext): Promise<void> {
+  /** Đóng máy chủ sau khi trả lời xong; launcher đọc mã thoát để biết việc tiếp theo. */
+  const exitSoon = (code: number) => {
+    if (ctx.opts.exit) return ctx.opts.exit(code);
+    setTimeout(() => {
+      app.close().finally(() => {
+        ctx.db.close();
+        process.exit(code);
+      });
+    }, 100);
+  };
+  /** Máy khác trong mạng LAN không được đóng phần mềm và mở bộ cài trên máy này. */
+  const onThisPc = (req: FastifyRequest) => ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.ip);
+  const ownerHere = (req: FastifyRequest) => {
+    if (actorOf(req).role !== 'owner') throw forbidden();
+    if (!onThisPc(req)) throw forbidden('Chỉ cập nhật được trên chính máy cài phần mềm');
+  };
   const P = '/api/v1';
   const xlsx = (reply: FastifyReply, name: string, buf: Buffer) =>
     reply
@@ -94,12 +111,7 @@ export async function registerRoutes(app: FastifyInstance, ctx: AppContext): Pro
       }
     }
     reply.send({ ok: true });
-    setTimeout(() => {
-      app.close().finally(() => {
-        ctx.db.close();
-        process.exit(0);
-      });
-    }, 100);
+    exitSoon(0);
     return reply;
   });
   // Mở trang hiện tại trong trình duyệt mặc định (chỉ bản chạy trên máy, chỉ từ chính máy đó).
@@ -233,9 +245,26 @@ export async function registerRoutes(app: FastifyInstance, ctx: AppContext): Pro
     const r = ReportQuery.parse(req.query);
     return xlsx(reply, `bao-cao-bai-xe_${r.from}_${r.to}.xlsx`, await reports.reportXlsx(ctx, actorOf(req), r.from, r.to, reqLang(req)));
   });
+  // Cập nhật ngay (bản cài Windows): tải, sao lưu, rồi thoát để launcher mở bộ cài
+  app.post(`${P}/system/update/start`, async (req) => {
+    ownerHere(req);
+    return startUpdate(ctx);
+  });
+  app.get(`${P}/system/update/status`, async (req) => {
+    ownerHere(req);
+    return updateState(ctx);
+  });
+  app.post(`${P}/system/update/install`, async (req, reply) => {
+    ownerHere(req);
+    const r = await prepareInstall(ctx, actorOf(req));
+    reply.send({ ok: true, ...r });
+    exitSoon(EXIT_INSTALL_UPDATE);
+    return reply;
+  });
   app.get(`${P}/system/update-check`, async (req) => {
     requirePerm(actorOf(req), 'settings.manage');
-    return system.checkForUpdate(ctx, z.object({ force: z.enum(['0', '1']).default('0') }).parse(req.query).force === '1');
+    const u = await system.checkForUpdate(ctx, z.object({ force: z.enum(['0', '1']).default('0') }).parse(req.query).force === '1');
+    return onThisPc(req) ? u : { ...u, canInstall: false };
   });
   app.get(`${P}/audit`, async (req) => audit.listAudit(ctx, actorOf(req), AuditQuery.parse(req.query)));
   app.get(`${P}/backups`, async (req) => {

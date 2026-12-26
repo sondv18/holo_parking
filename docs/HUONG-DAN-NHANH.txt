@@ -10,6 +10,8 @@ HOLO Parking - HƯỚNG DẪN NHANH (bản chạy trên máy Windows)
      máy ở cổng khác, điện thoại trong bãi cùng dùng thì bật truy cập qua Wi-Fi
      (mạng LAN), hoặc cài bản máy chủ (VPS), xem docs/04-cai-dat-vps.md.
    - Lần đầu: tạo tài khoản chủ bãi.
+   - Có bản mới: phần mềm hiện thông báo, chủ bấm Cập nhật ngay. Phần mềm tự tải,
+     sao lưu rồi mở bộ cài. Dữ liệu giữ nguyên. Cần có mạng.
 
 2. BẮT ĐẦU
    - Cài đặt > Bãi xe: tên bãi, địa chỉ, số điện thoại, múi giờ, khổ giấy in.
